@@ -1,0 +1,49 @@
+{% extends 'movies/base.html' %}
+
+{% block title %}{{ movie.title }} - Каталог фильмов{% endblock %}
+
+{% block content %}
+<div class="content">
+    <!-- Кнопка назад -->
+    <a href="{% url 'movie_list' %}" style="text-decoration: none; color: #3498db; margin-bottom: 20px; display: inline-block;">
+        ← Назад к списку фильмов
+    </a>
+
+    <div style="display: flex; gap: 30px; margin-bottom: 30px; flex-wrap: wrap;">
+        <!-- Постер фильма -->
+        {% if movie.poster %}
+        <div style="flex: 0 0 300px;">
+            <img src="{{ movie.poster.url }}" alt="{{ movie.title }}" style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+        </div>
+        {% endif %}
+
+        <!-- Информация о фильме -->
+        <div style="flex: 1; min-width: 300px;">
+            <h2>{{ movie.title }} ({{ movie.year }})</h2>
+
+            <p><strong>🎬 Режиссер:</strong> {{ movie.director }}</p>
+
+            {% if movie.movieactor_set.all %}
+            <div>
+                <h3>👥 Актерский состав:</h3>
+                <ul>
+                    {% for movie_actor in movie.movieactor_set.all %}
+                    <li>{{ movie_actor.actor.name }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if movie.is_top %}
+            <p style="color: #e74c3c; font-weight: bold;">⭐ Входит в топ-5 фильмов!</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Описание фильма -->
+    <div>
+        <h3>📖 Описание:</h3>
+        <p style="line-height: 1.6; font-size: 16px;">{{ movie.description }}</p>
+    </div>
+</div>
+{% endblock %}
