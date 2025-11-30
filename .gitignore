@@ -1,4 +1,28 @@
-venv
-.idea
+# Django
+*.log
+*.pot
+*.pyc
 __pycache__/
-.vnv
+local_settings.py
+db.sqlite3
+media/
+staticfiles/
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local

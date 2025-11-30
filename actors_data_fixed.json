@@ -1,0 +1,44 @@
+[
+{
+  "model": "movies.actor",
+  "pk": 2,
+  "fields": {
+    "name": "Райан Гослинг"
+  }
+},
+{
+  "model": "movies.actor",
+  "pk": 3,
+  "fields": {
+    "name": "Джейсон Стейтем"
+  }
+},
+{
+  "model": "movies.actor",
+  "pk": 4,
+  "fields": {
+    "name": "Вин Дизель"
+  }
+},
+{
+  "model": "movies.actor",
+  "pk": 5,
+  "fields": {
+    "name": "Пол Уокер"
+  }
+},
+{
+  "model": "movies.actor",
+  "pk": 6,
+  "fields": {
+    "name": "Брюс Уиллис"
+  }
+},
+{
+  "model": "movies.actor",
+  "pk": 7,
+  "fields": {
+    "name": "Джеки Чан"
+  }
+}
+]
