@@ -1,0 +1,36 @@
+{% extends 'movies/base.html' %}
+
+{% block title %}Топ-5 фильмов - Каталог фильмов{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h2>⭐ Топ-5 моих любимых фильмов</h2>
+
+    {% if top_movies %}
+        <ol style="list-style: none; padding: 0;">
+            {% for movie in top_movies %}
+            <li style="margin-bottom: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #3498db;">
+                <div style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap;">
+                    {% if movie.poster %}
+                    <div style="flex: 0 0 120px;">
+                        <img src="{{ movie.poster.url }}" alt="{{ movie.title }}" style="max-width: 100%; border-radius: 4px;">
+                    </div>
+                    {% endif %}
+
+                    <div style="flex: 1;">
+                        <h3 style="margin-top: 0; color: #2c3e50;">{{ forloop.counter }}. {{ movie.title }} ({{ movie.year }})</h3>
+                        <p><strong>🎬 Режиссер:</strong> {{ movie.director }}</p>
+                        <p>{{ movie.description|truncatewords:50 }}</p>
+                        <a href="{% url 'movie_detail' movie.id %}" style="color: #3498db; text-decoration: none; font-weight: bold;">
+                            Подробнее о фильме →
+                        </a>
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+        </ol>
+    {% else %}
+        <p>Топ-5 фильмов еще не выбраны. Отметьте фильмы как "Входит в топ-5" в админ-панели.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Каталог фильмов{% endblock %}</title>
+    <style>
+        /* Базовые стили для всего сайта */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            text-align: center;
+        }
+
+        .nav {
+            background: #34495e;
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        .nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #ecf0f1;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+
+        .nav a:hover {
+            background-color: #3498db;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .movie-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .movie-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .movie-poster {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <div class="header">
+        <h1>🎬 Моя коллекция фильмов</h1>
+    </div>
+
+    <!-- Навигационное меню -->
+<div class="nav">
+    <a href="{% url 'movie_list' %}">📋 Все фильмы</a>
+    <a href="{% url 'top_movies' %}">⭐ Топ-5 фильмов</a>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}">👤 {{ user.email }}</a>
+        <a href="{% url 'account_logout' %}">🚪 Выйти</a>
+    {% else %}
+        <a href="{% url 'account_login' %}">🔐 Войти</a>
+        <a href="{% url 'account_signup' %}">📝 Регистрация</a>
+    {% endif %}
+</div>
+
+    <!-- Основной контент -->
+    <div class="container">
+        {% block content %}
+        <!-- Сюда будет подставляться контент из других шаблонов -->
+        {% endblock %}
+    </div>
+</body>
+</html>

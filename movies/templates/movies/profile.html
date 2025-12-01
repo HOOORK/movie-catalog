@@ -1,0 +1,22 @@
+{% extends 'movies/base.html' %}
+
+{% block title %}Профиль - Каталог фильмов{% endblock %}
+
+{% block content %}
+<div class="content">
+    <h2>👤 Ваш профиль</h2>
+
+    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Имя:</strong> {{ user.first_name|default:"Не указано" }}</p>
+        <p><strong>Фамилия:</strong> {{ user.last_name|default:"Не указано" }}</p>
+        <p><strong>Дата регистрации:</strong> {{ user.date_joined|date:"d.m.Y" }}</p>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="{% url 'account_change_password' %}" style="color: #3498db; margin-right: 15px;">Изменить пароль</a>
+        <a href="{% url 'account_email' %}" style="color: #3498db; margin-right: 15px;">Изменить email</a>
+        <a href="{% url 'account_logout' %}" style="color: #e74c3c;">Выйти из системы</a>
+    </div>
+</div>
+{% endblock %}
