@@ -1,0 +1,28 @@
+<!-- movies/templates/account/login.html -->
+{% extends "account/base.html" %}
+
+{% block account_content %}
+<h2>🔐 Вход в систему</h2>
+
+<form method="post" action="{% url 'account_login' %}" style="max-width: 400px;">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    {% if redirect_field_value %}
+    <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+    {% endif %}
+
+    <button type="submit" style="background: #27ae60; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+        Войти
+    </button>
+
+    <p style="margin-top: 15px;">
+        <a href="{% url 'account_reset_password' %}">Забыли пароль?</a>
+    </p>
+</form>
+
+<p style="margin-top: 20px;">
+    Нет аккаунта? <a href="{% url 'account_signup' %}">Зарегистрируйтесь</a>
+</p>
+{% endblock %}

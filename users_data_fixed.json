@@ -1,0 +1,20 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$TvW1EXPAItBnoQciTO3Vie$Br1njkmlWL1pFXQxe1MHYKA7MuePDLTBnISS/Hm0p5g=",
+    "last_login": "2025-11-30T16:32:34.535Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "SVAGA@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2025-10-20T11:49:02.752Z",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]

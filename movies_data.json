@@ -1,0 +1,64 @@
+﻿[
+{
+  "model": "movies.actor",
+  "pk": 2,
+  "fields": {
+    "name": "╨рщрэ ├юёышэу"
+  }
+},
+{
+  "model": "movies.actor",
+  "pk": 3,
+  "fields": {
+    "name": "─цхщёюэ ╤ЄхщЄхь"
+  }
+},
+{
+  "model": "movies.actor",
+  "pk": 4,
+  "fields": {
+    "name": "┬шэ ─шчхы№"
+  }
+},
+{
+  "model": "movies.actor",
+  "pk": 5,
+  "fields": {
+    "name": "╧юы ╙юъхЁ"
+  }
+},
+{
+  "model": "movies.actor",
+  "pk": 6,
+  "fields": {
+    "name": "┴Ё■ё ╙шыышё"
+  }
+},
+{
+  "model": "movies.actor",
+  "pk": 7,
+  "fields": {
+    "name": "─цхъш ╫рэ"
+  }
+},
+{
+  "model": "movies.movie",
+  "pk": 1,
+  "fields": {
+    "title": "╘юЁёрц",
+    "poster": "posters/220x330.webp",
+    "year": 2001,
+    "director": "╨юс ╩ю¤э",
+    "description": "┼ую чютєЄ ┴Ёрщрэ, ш юэ Ч ЇрэрЄшъ ЄєЁсшэ ш эшЄЁюєёъюЁшЄхыхщ. ┼ую Ўхы№ Ч с√Є№ яЁшэ Є√ь т ртЄюсрэфє ыхухэфрЁэюую ─юьшэшър ╥юЁхЄЄю, ўхьяшюэр юярёэ√ї ш эхчръюээ√ї єышўэ√ї уюэюъ. ═ю ¤Єю ыш°№ ўрёЄ№ яЁртф√Е ┴Ёрщрэ Єръцх яюышЎхщёъшщ, шьх■∙шщ чрфрэшх тющЄш т фютхЁшх ъ ╥юЁхЄЄю, яюфючЁхтрхьюьє т яЁшўрёЄэюёЄш ъ фхЁчъшь уЁрсхцрь ЄЁхщыхЁют, ёютхЁ°хээ√ь яЁ ью лё ъюыхё╗.",
+    "is_top": true
+  }
+},
+{
+  "model": "movies.movie",
+  "pk": 2,
+  "fields": {
+    "title": "╩рЁрЄ¤-ярЎрэ",
+    "poster": "posters/Karate_Kid_2010.jpg",
+    "year": 2010,
+    "director": "╒рЁры№ф ╓трЁЄ",
+    "description": 
